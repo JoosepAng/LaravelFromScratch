@@ -6,6 +6,7 @@ use App\Models\Idea;
 use App\Http\Requests\IdeaRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class IdeaController extends Controller
 {
@@ -13,19 +14,20 @@ class IdeaController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-{
-    $ideas = Idea::all();
+    {
+        $ideas = Idea::all();
 
-    return view('ideas.index', [
-        'ideas' => $ideas,
-    ]);
-}
+        return view('ideas.index', [
+            'ideas' => $ideas,
+        ]);
+    }
 
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
+        Gate::authorize('create', Idea::class);
         return view('ideas.create');
     }
 
@@ -48,11 +50,10 @@ class IdeaController extends Controller
      */
     public function show(Idea $idea)
     {
+        Gate::authorize('update', $idea);
         return view('ideas.show', [
             'idea' => $idea
         ]);
-
-
     }
 
     /**
@@ -60,6 +61,7 @@ class IdeaController extends Controller
      */
     public function edit(Idea $idea)
     {
+        Gate::authorize('update', $idea);
         return view('ideas.edit', [
             'idea' => $idea
         ]);
@@ -70,18 +72,20 @@ class IdeaController extends Controller
     /**
      * Update the specified resource in storage.
      */
-   public function update(IdeaRequest $request, Idea $idea)
-{
-    $idea->update($request->validated());
+    public function update(IdeaRequest $request, Idea $idea)
+    {
+        Gate::authorize('update', $idea);
+        $idea->update(['description' => $request->description]);
 
-    return redirect("/ideas/{$idea->id}");
-}
+        return redirect("/ideas/{$idea->id}");
+    }
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(Idea $idea)
     {
+         Gate::authorize('update', $idea);
         $idea->delete();
 
 
