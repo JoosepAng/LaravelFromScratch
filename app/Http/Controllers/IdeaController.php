@@ -13,17 +13,13 @@ class IdeaController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {
-        $ideas = Idea::query()->where([
-           'user_id' => Auth::id(),
-        ])->get();
+{
+    $ideas = Idea::all();
 
-        $ideas = Auth::user()->ideas;
-
-        return view('ideas.index', [
-            'ideas' => $ideas,
-        ]);
-    }
+    return view('ideas.index', [
+        'ideas' => $ideas,
+    ]);
+}
 
     /**
      * Show the form for creating a new resource.
