@@ -6,8 +6,10 @@ use App\Http\Controllers\Auth\SessionsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function() {
-    return 'Placeholder for home page.';
+    return 'Welcome to the home page.';
 });
+
+Route::get('/ideas', [IdeaController::class, 'index']);
 
 Route::middleware('auth')->group( function (){
 
