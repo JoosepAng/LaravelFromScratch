@@ -1,0 +1,78 @@
+button {
+    cursor: pointer;
+}
+
+.btn {
+    display: inline-flex;
+    min-height: calc(var(--spacing) * 8);
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius-xl);
+    padding-inline: calc(var(--spacing) * 3);
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    text-decoration: none;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        opacity 150ms ease;
+}
+
+.btn:hover,
+.btn-primary:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 90%, black);
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow:
+        0 0 0 2px var(--color-background),
+        0 0 0 4px var(--color-primary);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.btn-outlined {
+    border-color: var(--color-border);
+    background-color: transparent;
+    color: var(--color-foreground);
+}
+
+.btn-outlined:hover {
+    background-color: var(--color-input, var(--color-muted));
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--color-foreground);
+}
+
+.btn-ghost:hover {
+    background-color: var(--color-muted);
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary, var(--color-muted));
+    color: var(--color-secondary-foreground, var(--color-foreground));
+}
+
+.btn-secondary:hover {
+    opacity: 0.9;
+}
+
+.btn-danger {
+    background-color: var(--color-red-600, #dc2626);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: color-mix(in srgb, var(--color-red-600, #dc2626) 90%, black);
+}
